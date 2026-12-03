@@ -68,6 +68,19 @@ python3 install.py --global                   # all projects of the current user
 
 To update: run `git pull`. If you installed with `--copy` or on Windows, run the installer again.
 
+### OpenCode
+
+OpenCode plugins are npm packages and install only for the user, so this repository has no OpenCode plugin. OpenCode reads skills from folders. These ways work for one project (checked with OpenCode 2.4.3):
+
+- Run `python3 install.py --project <path-to-game>`. OpenCode reads `.agents/skills`, `.claude/skills` and `.opencode/skills` in the project. It shows a skill that is in more than one of these folders only once.
+- Or add the skill folder of the clone to `opencode.json` in the project:
+
+  ```json
+  { "skills": { "paths": ["<path-to-gpx-plugins>/plugins/gamepix-unity-tools/skills"] } }
+  ```
+
+For all projects, run `python3 install.py --global`. OpenCode reads `~/.claude/skills` and `~/.config/opencode/skills`.
+
 ### Agents without skill support
 
 Tell the agent: "Read `<repository>/plugins/gamepix-unity-tools/skills/gamepix-unity/SKILL.md` and follow it."
