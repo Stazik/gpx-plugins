@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import platform
@@ -45,7 +47,10 @@ def make_project(root, unity_version="2022.3.10f1"):
 def make_zip(path, entries):
     with zipfile.ZipFile(path, "w") as archive:
         for name, content in entries.items():
-            archive.writestr(name, content)
+            entry = zipfile.ZipInfo(name)
+            # QUIRK: on Windows, ZipInfo replaces "\\" with "/"; keep the raw name, as a foreign archive can have it.
+            entry.filename = name
+            archive.writestr(entry, content)
     return path
 
 
@@ -75,6 +80,9 @@ class GpxUnityTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.project = make_project(self.root)
+        quiet = contextlib.redirect_stdout(io.StringIO())
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
 
     def tearDown(self):
         self.temp.cleanup()
@@ -99,7 +107,7 @@ class GpxUnityTest(unittest.TestCase):
 
     def test_archive_with_unsafe_entries_is_refused(self):
         for name in ["../evil.txt", "Plugins/GamePix/../../evil.txt", "/etc/evil", "C:/evil.txt",
-                     "Plugins\\GamePix\\evil.txt", "Assets/evil.txt"]:
+                     "Plugins\\..\\..\\evil.txt", "Assets/evil.txt"]:
             with self.subTest(name=name), self.assertRaises(SystemExit):
                 gpx_unity.validate_archive(make_zip(self.root / "bad.zip", {name: "x"}))
 

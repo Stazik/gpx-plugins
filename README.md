@@ -117,4 +117,4 @@ python3 -m unittest discover -s tests -v
 GPX_NETWORK_TESTS=1 python3 -m unittest tests.test_gpx_unity.GamepixServerTest -v   # calls the GamePix servers
 ```
 
-GitHub Actions runs the tests on Windows, macOS and Linux with Python 3.8 and the latest Python 3. It also calls the GamePix servers, and validates the manifests with `claude plugin validate`. The tests run on each push and every Monday. The weekly run shows changes on the GamePix servers.
+GitHub Actions runs the tests on Windows, macOS and Linux with Python 3.8 (3.10 on Linux) and the latest Python 3. It also calls the GamePix servers, and validates the manifests with `claude plugin validate`. The tests run on each push and every Monday. The weekly run shows changes on the GamePix servers.
