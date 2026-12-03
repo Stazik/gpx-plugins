@@ -1,0 +1,16 @@
+{
+  "name": "gpx-plugins",
+  "owner": {
+    "name": "GamePix"
+  },
+  "metadata": {
+    "description": "GamePix plugins and skills for AI coding agents"
+  },
+  "plugins": [
+    {
+      "name": "gamepix",
+      "source": "./",
+      "description": "Install the GamePix Unity plugin and build GamePix WebGL packages"
+    }
+  ]
+}

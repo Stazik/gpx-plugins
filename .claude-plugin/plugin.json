@@ -1,0 +1,6 @@
+{
+  "name": "gamepix",
+  "description": "GamePix skills: install the GamePix Unity plugin and build GamePix WebGL packages",
+  "version": "1.0.0",
+  "author": { "name": "GamePix" }
+}
