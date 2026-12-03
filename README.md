@@ -42,7 +42,7 @@ Codex has no project scope for plugins. For one project in Codex or other agents
 
 ### As skills
 
-Use this way for OpenCode, Gemini CLI and other agents that read `SKILL.md` folders but have no plugin marketplace for this repository. Python 3.8 or later is necessary.
+Use this way for OpenCode, Gemini CLI and other agents that read `SKILL.md` folders but have no plugin marketplace for this repository. Python 3.8 or later is necessary. On Windows, use `py` instead of `python3`.
 
 ```sh
 git clone https://github.com/Stazik/gpx-plugins.git ~/gpx-plugins
@@ -109,3 +109,12 @@ Ask the agent, for example:
 The installer `install.py` finds new skills automatically.
 
 When you change a plugin, increase `version` in both of its `plugin.json` files. Agents use the version to detect an update.
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests -v
+GPX_NETWORK_TESTS=1 python3 -m unittest tests.test_gpx_unity.GamepixServerTest -v   # calls the GamePix servers
+```
+
+GitHub Actions runs the tests on Windows, macOS and Linux with Python 3.8 and the latest Python 3. It also calls the GamePix servers, and validates the manifests with `claude plugin validate`. The tests run on each push and every Monday. The weekly run shows changes on the GamePix servers.

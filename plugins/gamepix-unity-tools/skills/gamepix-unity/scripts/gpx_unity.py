@@ -6,6 +6,7 @@ import os
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,8 @@ import zipfile
 from pathlib import Path
 
 CHECK_URL = "https://rt.gamepix.com/unity/plugin/get?unity={unity}&plugin={plugin}"
+EDITOR_OPEN = ("Unity Editor has the project open (Temp/UnityLockfile exists). Close it first. "
+               "If Unity is closed, Unity stopped unexpectedly: delete Temp/UnityLockfile.")
 MODES = {
     "build": "GamePix.Editor.BuildWindow.Build",
     "compressed": "GamePix.Editor.BuildWindow.CompressedResourceBuild",
@@ -93,10 +96,16 @@ def validate_archive(archive_path):
                 fail(f"Unsafe or unexpected archive entry: {name}")
 
 
+def remove_read_only(function, path, _):
+    # QUIRK: on Windows, rmtree cannot delete read-only files (for example, from Perforce).
+    os.chmod(path, stat.S_IWRITE)
+    function(path)
+
+
 def install(project, url, zip_path):
     info = project_info(project)
     if info["editorOpen"]:
-        fail("Unity Editor has the project open (Temp/UnityLockfile exists). Close it first.")
+        fail(EDITOR_OPEN)
     if not url and not zip_path:
         result = check_version(info)
         if "checkFailed" in result:
@@ -121,7 +130,9 @@ def install(project, url, zip_path):
         if not (extracted / "Plugins" / "GamePix").is_dir():
             fail("Archive has no Plugins/GamePix folder")
         plugins = project / "Assets" / "Plugins"
-        shutil.rmtree(plugins / "GamePix", ignore_errors=True)
+        if (plugins / "GamePix").exists():
+            # QUIRK: Python 3.12 replaced the onerror argument with onexc.
+            shutil.rmtree(plugins / "GamePix", **{"onexc" if sys.version_info >= (3, 12) else "onerror": remove_read_only})
         (plugins / "GamePix.meta").unlink(missing_ok=True)
         plugins.mkdir(parents=True, exist_ok=True)
         shutil.copytree(extracted / "Plugins" / "GamePix", plugins / "GamePix")
@@ -133,12 +144,27 @@ def install(project, url, zip_path):
 
 def find_unity(version):
     home = Path.home()
-    candidates = {
-        "Windows": [Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Unity/Hub/Editor" / version / "Editor/Unity.exe"],
-        "Darwin": [Path("/Applications/Unity/Hub/Editor") / version / "Unity.app/Contents/MacOS/Unity"],
-        "Linux": [home / "Unity/Hub/Editor" / version / "Editor/Unity"],
-    }.get(platform.system(), [])
-    return next((str(path) for path in candidates if path.is_file()), None)
+    system = platform.system()
+    if system == "Windows":
+        roots = [Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Unity" / "Hub" / "Editor"]
+        settings = Path(os.environ.get("APPDATA", home / "AppData" / "Roaming")) / "UnityHub"
+        executable = Path("Editor") / "Unity.exe"
+    elif system == "Darwin":
+        roots = [Path("/Applications/Unity/Hub/Editor")]
+        settings = home / "Library" / "Application Support" / "UnityHub"
+        executable = Path("Unity.app") / "Contents" / "MacOS" / "Unity"
+    else:
+        roots = [home / "Unity" / "Hub" / "Editor"]
+        settings = home / ".config" / "UnityHub"
+        executable = Path("Editor") / "Unity"
+    try:
+        # QUIRK: Unity Hub stores its custom editor folder as a bare JSON string.
+        custom = json.loads((settings / "secondaryInstallPath.json").read_text(encoding="utf-8"))
+        if isinstance(custom, str) and custom:
+            roots.insert(0, Path(custom))
+    except (OSError, ValueError):
+        pass
+    return next((str(root / version / executable) for root in roots if (root / version / executable).is_file()), None)
 
 
 def verify(project, unity_version, since=0.0):
@@ -156,12 +182,12 @@ def verify(project, unity_version, since=0.0):
 def build(project, mode, unity, log):
     info = project_info(project)
     if info["editorOpen"]:
-        fail("Unity Editor has the project open (Temp/UnityLockfile exists). Close it first.")
+        fail(EDITOR_OPEN)
     if not info["pluginVersion"]:
         fail("GamePix plugin is not installed. Run the install command first.")
     unity = unity or find_unity(info["unityVersion"] or "")
     if not unity:
-        fail(f"Unity {info['unityVersion']} not found in the default Unity Hub folder. Pass --unity <path>.")
+        fail(f"Unity {info['unityVersion']} not found in the Unity Hub folders. Pass --unity <path>.")
     log = Path(log).resolve() if log else Path(tempfile.gettempdir()) / f"GamePix-build-{mode}-{int(time.time())}.log"
     if log.exists() or (project / "html5").resolve() in log.parents:
         fail(f"Use a new log path outside html5: {log}")
