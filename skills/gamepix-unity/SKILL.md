@@ -1,9 +1,9 @@
 ---
-name: gamepix-unity-build
-description: Install or update the GamePix Unity plugin in a Unity project, build the GamePix WebGL package (.gpx) in batch mode, and check the build result. Use when the user asks to add the GamePix plugin, update it, check its version, or build, export or package a Unity game for GamePix.
+name: gamepix-unity
+description: GamePix for Unity and Tuanjie engine projects. Install or update the GamePix Unity plugin, build the GamePix WebGL package (.gpx) in batch mode, and check the build result. Use when the user asks to add or update the GamePix plugin, check its version, or build, export or package a Unity or Tuanjie game for GamePix. Not for other game engines.
 ---
 
-# GamePix Unity build
+# GamePix for Unity
 
 `references/GamePix.md` holds the GamePix build rules. Read it completely before you start. Follow its order and its rules. This file adds two things:
 
