@@ -27,6 +27,19 @@ The repository is a plugin marketplace with the name `gamepix`. Add the marketpl
 
 In Claude Code, you can also type the same commands as `/plugin marketplace add ...` and `/plugin install ...` in the prompt.
 
+### For one project only
+
+Claude Code can enable the plugin for one project. Run these commands in the project folder:
+
+```sh
+claude plugin marketplace add Stazik/gpx-plugins --scope project
+claude plugin install gamepix-unity-tools@gamepix --scope project
+```
+
+The commands write `.claude/settings.json` in the project. Commit this file: Claude Code then offers the plugin to each person who opens the project. In other projects, the plugin stays disabled. Use `--scope local` instead to keep the setting only on your computer (`.claude/settings.local.json`, not committed).
+
+Codex has no project scope for plugins. For one project in Codex or other agents, use `install.py --project` (see below).
+
 ### As skills
 
 Use this way for OpenCode, Gemini CLI and other agents that read `SKILL.md` folders but have no plugin marketplace for this repository. Python 3.8 or later is necessary.
