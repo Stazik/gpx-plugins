@@ -17,16 +17,30 @@ Requirements for `gamepix-unity`:
 
 ## Install
 
-Python 3.8 or later is necessary. Clone the repository:
+### As a plugin
+
+The repository is a plugin for the agents below. Each agent reads its own manifest, and all manifests point at the same `skills/` folder.
+
+| Agent | Install | Update | Remove |
+| --- | --- | --- | --- |
+| Claude Code | `claude plugin marketplace add Stazik/gpx-plugins`<br>`claude plugin install gamepix@gpx-plugins` | `claude plugin marketplace update gpx-plugins` | `claude plugin uninstall gamepix` |
+| Codex | `codex plugin marketplace add Stazik/gpx-plugins`<br>`codex plugin add gamepix@gpx-plugins` | `codex plugin marketplace upgrade gpx-plugins` | `codex plugin remove gamepix` |
+| GitHub Copilot CLI | `copilot plugin marketplace add Stazik/gpx-plugins`<br>`copilot plugin install gamepix@gpx-plugins` | | `copilot plugin uninstall gamepix` |
+| Gemini CLI | `gemini extensions install https://github.com/Stazik/gpx-plugins` | `gemini extensions update gamepix` | `gemini extensions uninstall gamepix` |
+| Qwen Code | `qwen extensions install Stazik/gpx-plugins` | | |
+| Devin CLI | `devin plugins install Stazik/gpx-plugins` | | `devin plugins remove gamepix` |
+| Goose | `goose plugin install https://github.com/Stazik/gpx-plugins.git` | | |
+| Antigravity CLI | `agy plugin install https://github.com/Stazik/gpx-plugins` | | |
+
+In Claude Code, you can also type the same commands as `/plugin marketplace add ...` and `/plugin install ...` in the prompt.
+
+### As skills
+
+Use this way for OpenCode and other agents that read `SKILL.md` folders but have no plugin for this repository. Python 3.8 or later is necessary.
 
 ```sh
 git clone https://github.com/Stazik/gpx-plugins.git
 cd gpx-plugins
-```
-
-Install the skills for one project or for the current user:
-
-```sh
 python3 install.py --project <path-to-game>   # only this project
 python3 install.py --global                   # all projects of the current user
 ```
@@ -48,14 +62,7 @@ python3 install.py --global                   # all projects of the current user
 
 To update: run `git pull`. If you installed with `--copy` or on Windows, run the installer again.
 
-### Claude Code plugin
-
-Claude Code can also install the skills as a plugin from this repository:
-
-```text
-/plugin marketplace add Stazik/gpx-plugins
-/plugin install gamepix@gpx-plugins
-```
+The [skills CLI](https://skills.sh) also works, if Node.js is available: `npx skills add Stazik/gpx-plugins`.
 
 ### Agents without skill support
 
@@ -76,4 +83,4 @@ Ask the agent, for example:
 3. Put the engine rules in `references/` and the helper scripts in `scripts/` of the same folder. Each skill must work alone, because users can install one skill only.
 4. Add a row to the "Skills" table.
 
-The installer and the Claude Code plugin find new skill folders automatically.
+The plugins and the installer find new skill folders automatically. Do not change the manifests. When you release a new version, change `version` in all manifests: `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.github/plugin/plugin.json`, `.devin-plugin/plugin.json` and `gemini-extension.json`.
