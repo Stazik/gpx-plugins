@@ -38,21 +38,25 @@ claude plugin install gamepix-unity-tools@gamepix --scope project
 
 The commands write `.claude/settings.json` in the project. Commit this file: Claude Code then offers the plugin to each person who opens the project. In other projects, the plugin stays disabled. Use `--scope local` instead to keep the setting only on your computer (`.claude/settings.local.json`, not committed).
 
-Codex has no project scope for plugins. For one project in Codex or other agents, use `install.py --project` (see below).
+Codex has no project scope for plugins. For one project in Codex or other agents, run `install.py` in the project folder (see below).
 
 ### As skills
 
 Use this way for OpenCode, Gemini CLI and other agents that read `SKILL.md` folders but have no plugin marketplace for this repository. Python 3.8 or later is necessary.
 
 ```sh
-git clone https://github.com/Stazik/gpx-plugins.git
-cd gpx-plugins
-python3 install.py --project <path-to-game>   # only this project
-python3 install.py --global                   # all projects of the current user
+git clone https://github.com/Stazik/gpx-plugins.git ~/gpx-plugins
+
+cd <path-to-game>
+python3 ~/gpx-plugins/install.py              # only this project (the current folder)
+python3 ~/gpx-plugins/install.py --global     # all projects of the current user
 ```
+
+Without `--global`, the installer installs into the current folder. To select another project folder, use `--project <path>`. The installer stops if the project folder is inside the `gpx-plugins` repository.
 
 | Option | Meaning |
 | --- | --- |
+| `--project` | Project folder. Default: the current folder. |
 | `--agents` | Comma-separated targets. Default: `agents,claude`. |
 | `--skills` | Comma-separated skill names. Default: all skills. |
 | `--copy` | Copy the skill folders. By default the installer makes symbolic links, so `git pull` updates the skills. On Windows it always copies. |
@@ -72,14 +76,14 @@ To update: run `git pull`. If you installed with `--copy` or on Windows, run the
 
 OpenCode plugins are npm packages and install only for the user, so this repository has no OpenCode plugin. OpenCode reads skills from folders. These ways work for one project (checked with OpenCode 2.4.3):
 
-- Run `python3 install.py --project <path-to-game>`. OpenCode reads `.agents/skills`, `.claude/skills` and `.opencode/skills` in the project. It shows a skill that is in more than one of these folders only once.
+- Run `python3 ~/gpx-plugins/install.py` in the project folder. OpenCode reads `.agents/skills`, `.claude/skills` and `.opencode/skills` in the project. It shows a skill that is in more than one of these folders only once.
 - Or add the skill folder of the clone to `opencode.json` in the project:
 
   ```json
   { "skills": { "paths": ["<path-to-gpx-plugins>/plugins/gamepix-unity-tools/skills"] } }
   ```
 
-For all projects, run `python3 install.py --global`. OpenCode reads `~/.claude/skills` and `~/.config/opencode/skills`.
+For all projects, run `python3 ~/gpx-plugins/install.py --global`. OpenCode reads `~/.claude/skills` and `~/.config/opencode/skills`.
 
 ### Agents without skill support
 

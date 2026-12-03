@@ -19,9 +19,10 @@ TARGETS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    scope = parser.add_mutually_exclusive_group(required=True)
+    scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--global", dest="global_scope", action="store_true", help="install for the current user")
-    scope.add_argument("--project", type=Path, help="install into this project folder only")
+    scope.add_argument("--project", type=lambda value: Path(value).resolve(), default=Path.cwd().resolve(),
+                       help="install into this project folder only (default: the current folder)")
     parser.add_argument("--agents", default="agents,claude",
                         help=f"comma-separated targets from: {', '.join(TARGETS)} (default: agents,claude)")
     parser.add_argument("--skills", help="comma-separated skill names (default: all)")
@@ -34,9 +35,12 @@ def main():
     unknown = [name for name in skills if name not in available] + [name for name in agents if name not in TARGETS]
     if unknown:
         sys.exit(f"Unknown skill or agent: {', '.join(unknown)}. Skills: {', '.join(sorted(available))}")
+    if not args.global_scope and (args.project == ROOT or ROOT in args.project.parents):
+        sys.exit(f"{args.project} is inside this repository. Run the installer from the game project folder, "
+                 "or pass --project <path> or --global.")
     copy = args.copy or os.name == "nt"
     for agent in agents:
-        folder = TARGETS[agent][0] if args.global_scope else args.project.resolve() / TARGETS[agent][1]
+        folder = TARGETS[agent][0] if args.global_scope else args.project / TARGETS[agent][1]
         for skill in skills:
             target = folder / skill
             if target.is_symlink() or target.is_file():
