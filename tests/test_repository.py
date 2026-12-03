@@ -35,6 +35,7 @@ class RepositoryTest(unittest.TestCase):
                 self.assertEqual(codex["name"], plugin.name)
                 self.assertRegex(claude["version"], r"^\d+\.\d+\.\d+$")
                 self.assertEqual(claude["version"], codex["version"])
+                self.assertEqual(claude["description"], codex["description"])
 
     def test_every_skill_has_a_valid_skill_file(self):
         skills = list(ROOT.glob("plugins/*/skills/*/SKILL.md"))
