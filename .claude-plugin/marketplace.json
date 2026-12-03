@@ -10,7 +10,8 @@
     {
       "name": "gamepix",
       "source": "./",
-      "description": "Install the GamePix Unity plugin and build GamePix WebGL packages"
+      "description": "GamePix skills: install the GamePix plugin into a game engine project, build the GamePix package and check the result. Unity and Tuanjie now, other engines later.",
+      "category": "development"
     }
   ]
 }

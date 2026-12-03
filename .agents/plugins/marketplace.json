@@ -1,0 +1,21 @@
+{
+  "name": "gpx-plugins",
+  "interface": {
+    "displayName": "GamePix"
+  },
+  "plugins": [
+    {
+      "name": "gamepix",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Stazik/gpx-plugins.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

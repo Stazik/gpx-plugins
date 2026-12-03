@@ -1,0 +1,25 @@
+{
+  "name": "gamepix",
+  "version": "1.0.0",
+  "description": "GamePix skills: install the GamePix plugin into a game engine project, build the GamePix package and check the result. Unity and Tuanjie now, other engines later.",
+  "author": {
+    "name": "GamePix",
+    "url": "https://github.com/Stazik/gpx-plugins"
+  },
+  "homepage": "https://github.com/Stazik/gpx-plugins",
+  "repository": "https://github.com/Stazik/gpx-plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GamePix",
+    "shortDescription": "Build games for GamePix",
+    "developerName": "GamePix",
+    "category": "Development",
+    "capabilities": [
+      "Instructions"
+    ],
+    "defaultPrompt": [
+      "Build this Unity project for GamePix.",
+      "Install or update the GamePix plugin in this project."
+    ]
+  }
+}
