@@ -1,15 +1,14 @@
 {
-  "name": "gpx-plugins",
+  "name": "gamepix",
   "interface": {
     "displayName": "GamePix"
   },
   "plugins": [
     {
-      "name": "gamepix",
+      "name": "gamepix-unity-tools",
       "source": {
-        "source": "url",
-        "url": "https://github.com/Stazik/gpx-plugins.git",
-        "ref": "main"
+        "source": "local",
+        "path": "./plugins/gamepix-unity-tools"
       },
       "policy": {
         "installation": "AVAILABLE",

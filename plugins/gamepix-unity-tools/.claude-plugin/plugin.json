@@ -1,7 +1,7 @@
 {
-  "name": "gamepix",
+  "name": "gamepix-unity-tools",
   "version": "1.0.0",
-  "description": "GamePix skills: install the GamePix plugin into a game engine project, build the GamePix package and check the result. Unity and Tuanjie now, other engines later.",
+  "description": "GamePix tools for Unity and Tuanjie projects: install or update the GamePix Unity plugin, build the GamePix WebGL package (.gpx) and check the result.",
   "author": {
     "name": "GamePix",
     "url": "https://github.com/Stazik/gpx-plugins"

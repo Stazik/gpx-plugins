@@ -1,16 +1,17 @@
 {
-  "name": "gpx-plugins",
+  "name": "gamepix",
   "owner": {
-    "name": "GamePix"
+    "name": "GamePix",
+    "url": "https://github.com/Stazik/gpx-plugins"
   },
   "metadata": {
-    "description": "GamePix plugins and skills for AI coding agents"
+    "description": "GamePix plugins for AI coding agents, one plugin for each game engine"
   },
   "plugins": [
     {
-      "name": "gamepix",
-      "source": "./",
-      "description": "GamePix skills: install the GamePix plugin into a game engine project, build the GamePix package and check the result. Unity and Tuanjie now, other engines later.",
+      "name": "gamepix-unity-tools",
+      "description": "GamePix tools for Unity and Tuanjie projects: install or update the GamePix Unity plugin, build the GamePix WebGL package (.gpx) and check the result.",
+      "source": "./plugins/gamepix-unity-tools",
       "category": "development"
     }
   ]

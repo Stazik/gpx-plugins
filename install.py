@@ -6,7 +6,7 @@ import shutil
 import sys
 from pathlib import Path
 
-SKILLS = Path(__file__).resolve().parent / "skills"
+ROOT = Path(__file__).resolve().parent
 # (folder for --global, folder for --project): each agent reads SKILL.md folders from these places.
 TARGETS = {
     "agents": (Path.home() / ".agents/skills", ".agents/skills"),  # Codex, OpenCode, other Agent Skills clients
@@ -28,12 +28,12 @@ def main():
     parser.add_argument("--copy", action="store_true", help="copy instead of a symbolic link (default on Windows)")
     parser.add_argument("--remove", action="store_true", help="remove the skills from the targets")
     args = parser.parse_args()
-    available = sorted(path.name for path in SKILLS.iterdir() if (path / "SKILL.md").is_file())
+    available = {path.parent.name: path.parent for path in ROOT.glob("plugins/*/skills/*/SKILL.md")}
     skills = args.skills.split(",") if args.skills else available
     agents = args.agents.split(",")
     unknown = [name for name in skills if name not in available] + [name for name in agents if name not in TARGETS]
     if unknown:
-        sys.exit(f"Unknown skill or agent: {', '.join(unknown)}. Skills: {', '.join(available)}")
+        sys.exit(f"Unknown skill or agent: {', '.join(unknown)}. Skills: {', '.join(sorted(available))}")
     copy = args.copy or os.name == "nt"
     for agent in agents:
         folder = TARGETS[agent][0] if args.global_scope else args.project.resolve() / TARGETS[agent][1]
@@ -48,9 +48,9 @@ def main():
                 continue
             folder.mkdir(parents=True, exist_ok=True)
             if copy:
-                shutil.copytree(SKILLS / skill, target)
+                shutil.copytree(available[skill], target)
             else:
-                target.symlink_to(SKILLS / skill, target_is_directory=True)
+                target.symlink_to(available[skill], target_is_directory=True)
             print(f"{'copied' if copy else 'linked'} {target}")
 
 
