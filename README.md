@@ -1,23 +1,29 @@
 # gpx-plugins
 
-GamePix plugins for AI coding agents. There is one plugin for each game engine. The plugins contain skills in the open [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md` file.
+GamePix plugins for AI coding agents. There is one build plugin for each game engine and one publish plugin for all engines. The plugins contain skills in the open [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md` file.
 
 ## Plugins
 
 | Plugin | Engine | Skills | What it does |
 | --- | --- | --- | --- |
 | [`gamepix-unity-tools`](plugins/gamepix-unity-tools) | Unity, Tuanjie | [`gamepix-unity`](plugins/gamepix-unity-tools/skills/gamepix-unity/SKILL.md) | Checks if the GamePix Unity plugin is in the project. Installs the plugin if it is missing and updates it if it is outdated. Builds the GamePix WebGL package (`.gpx`) in batch mode and checks the result. |
+| [`gamepix-publish-tools`](plugins/gamepix-publish-tools) | Any | [`gamepix-publish`](plugins/gamepix-publish-tools/skills/gamepix-publish/SKILL.md) | Checks the game and the listing against the GamePix review rules. Creates the game on GamePix, uploads the icon, cover and build, and submits it for review. Uses the GamePix tools of the Xsolla MCP server. |
 
 Requirements for `gamepix-unity-tools`:
 
 - Python 3.8 or later. The helper script uses only the standard library.
 - The Unity Editor version of the project, with WebGL Build Support. The script finds editors in the default Unity Hub folder. For other locations, the agent asks for the path.
 
+Requirements for `gamepix-publish-tools`:
+
+- A GamePix developer account. If you have none, the agent gives you the registration link during the first sign-in.
+- The Xsolla MCP server `https://api-mcp.xsolla.com/mcp/gamepix`. The plugin adds it in Claude Code and Codex. For other agents, see [Connect the GamePix MCP server](#connect-the-gamepix-mcp-server). You sign in with your Xsolla account. No token is stored in the project.
+
 ## Install
 
 ### As a plugin
 
-The repository is a plugin marketplace with the name `gamepix`. Add the marketplace once, then install the plugin for your engine. The format is `<plugin>@<marketplace>`.
+The repository is a plugin marketplace with the name `gamepix`. Add the marketplace once, then install the plugin for your engine and, to publish, `gamepix-publish-tools`. The format is `<plugin>@<marketplace>`.
 
 | Agent | Install | Update | Remove |
 | --- | --- | --- | --- |
@@ -89,6 +95,15 @@ For all projects, run `python3 ~/gpx-plugins/install.py --global`. OpenCode read
 
 Tell the agent: "Read `<repository>/plugins/gamepix-unity-tools/skills/gamepix-unity/SKILL.md` and follow it."
 
+### Connect the GamePix MCP server
+
+`gamepix-publish` needs the MCP server. The plugin adds it in Claude Code and Codex. If you installed the skills with `install.py`, or use another agent, connect the server once. The table with the commands for Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor, VS Code and claude.ai is in [`connect.md`](plugins/gamepix-publish-tools/skills/gamepix-publish/references/connect.md). For example, OpenCode:
+
+```sh
+opencode mcp add gamepix --url https://api-mcp.xsolla.com/mcp/gamepix
+opencode mcp auth gamepix
+```
+
 ## Usage
 
 Ask the agent, for example:
@@ -96,6 +111,9 @@ Ask the agent, for example:
 - "Build this Unity project for GamePix."
 - "Install the GamePix plugin in `~/games/my-game`."
 - "Check if the GamePix plugin is up to date."
+- "Publish this game on GamePix."
+- "Check this game against the GamePix review rules."
+- "GamePix rejected my game. Here is the email: ..."
 
 ## Add a game engine
 

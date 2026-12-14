@@ -44,3 +44,4 @@ On Windows, use `python` or `py` if `python3` is not available. If Python is not
    - Other failures → read the end of the `log` file. Decide if it is a size-limit failure as GamePix.md describes, and select the next mode.
    - If the script cannot find Unity, ask the user for the path to the Unity Editor executable. Then pass it with `--unity`.
 5. Report as "Report" of GamePix.md describes.
+6. If the user asks to publish the build on GamePix, use the `gamepix-publish` skill with the `.gpx` file from `html5`. If that skill is not installed, tell the user to install the `gamepix-publish-tools` plugin.

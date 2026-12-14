@@ -15,6 +15,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Development"
+    },
+    {
+      "name": "gamepix-publish-tools",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gamepix-publish-tools"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
     }
   ]
 }

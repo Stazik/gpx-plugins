@@ -1,6 +1,6 @@
 {
   "name": "gamepix-unity-tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GamePix tools for Unity and Tuanjie projects: install or update the GamePix Unity plugin, build the GamePix WebGL package (.gpx) and check the result.",
   "author": {
     "name": "GamePix",

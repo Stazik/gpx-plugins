@@ -11,6 +11,12 @@
       "description": "GamePix tools for Unity and Tuanjie projects: install or update the GamePix Unity plugin, build the GamePix WebGL package (.gpx) and check the result.",
       "source": "./plugins/gamepix-unity-tools",
       "category": "development"
+    },
+    {
+      "name": "gamepix-publish-tools",
+      "description": "Publish a browser game on GamePix through the Xsolla MCP server: check the game against the GamePix review rules, create the listing, upload the icon, cover and build, and submit for review. Works for any game engine.",
+      "source": "./plugins/gamepix-publish-tools",
+      "category": "development"
     }
   ]
 }
