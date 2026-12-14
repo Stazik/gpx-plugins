@@ -29,7 +29,7 @@ Call `list_games` and `list_tags`. For an existing game, call `get_draft`. For a
 
 Check the game and the listing against `references/review-rules.md`: the build folder or `.gpx`/`.zip` file, the title, the description, how to play, the icon and the cover. For a GamePix build made by an engine skill, use its output folder.
 
-Your first message to the user is the blocker list: one line for each failed rule with its fix, or "no blockers found". Also list each rule you could not check. End your turn there. Continue only when the blockers are fixed or the user confirms the items you could not check.
+Your first message to the user is the blocker list: one line for each failed rule with its fix, or "no blockers found". Also list each rule you could not check. End your turn there. Continue only when every blocker is fixed and the user confirms the items you could not check.
 
 ## 3. Reuse or create
 
@@ -71,7 +71,7 @@ A draft holds a build or a game URL, not both. Prefer a build.
 
 For a game URL instead: `update_draft` with an `https://` `url` that opens the game itself in an iframe (no landing page, no redirect, no `X-Frame-Options` block). The game at the URL must use the GamePix SDK. Setting `url` removes the build.
 
-If you cannot send HTTP requests: write the `curl` upload command to a file in the temp folder (mode 600) and ask the user to run it and tell you only the HTTP status code. Never show the upload link in the chat.
+If you cannot send HTTP requests: write the `curl` upload command to a new file with a random name in the temp folder. On Linux and macOS, make it readable only by the user (mode 600). Do not write the upload link in your messages: give only the file path. Ask the user to run the file, delete it, and tell you only the HTTP status code. The link expires after 5 minutes: if the user is late, get a new link and a new file.
 
 ## 7. Final check and submit
 

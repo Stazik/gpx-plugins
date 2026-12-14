@@ -17,7 +17,7 @@ Requirements for `gamepix-unity`:
 Requirements for `gamepix-publish`:
 
 - A GamePix developer account. If you have none, the agent gives you the registration link during the first sign-in.
-- The Xsolla MCP server `https://api-mcp.xsolla.com/mcp/gamepix`. The plugin adds it in Claude Code and Codex. For other agents, see [Connect the GamePix MCP server](#connect-the-gamepix-mcp-server). You sign in with your Xsolla account. No token is stored in the project.
+- The Xsolla MCP server `https://api-mcp.xsolla.com/mcp/gamepix`. The plugin adds it in Claude Code, Codex and GitHub Copilot CLI. For other agents, see [Connect the GamePix MCP server](#connect-the-gamepix-mcp-server). You sign in with your Xsolla account. No token is stored in the project.
 
 ## Install
 
@@ -78,7 +78,7 @@ Without `--global`, the installer installs into the current folder. To select an
 | `opencode` | `~/.config/opencode/skills` | `.opencode/skills` | OpenCode |
 | `gemini` | `~/.gemini/skills` | `.gemini/skills` | Gemini CLI |
 
-To update: run `git pull`. If you installed with `--copy` or on Windows, run the installer again.
+To update: run `git pull`. If you installed with `--copy` or on Windows, run the installer again. Also run it again after an update to version 2.0.0: the skill folder moved from `plugins/gamepix-unity-tools` to `plugins/gamepix-tools`, and the old links no longer work.
 
 ### OpenCode
 
@@ -99,7 +99,7 @@ Tell the agent: "Read `<repository>/plugins/gamepix-tools/skills/gamepix-unity/S
 
 ### Connect the GamePix MCP server
 
-`gamepix-publish` needs the MCP server. The plugin adds it in Claude Code and Codex. If you installed the skills with `install.py`, or use another agent, connect the server once. The table with the commands for Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor, VS Code and claude.ai is in [`connect.md`](plugins/gamepix-tools/skills/gamepix-publish/references/connect.md). For example, OpenCode:
+`gamepix-publish` needs the MCP server. The plugin adds it in Claude Code, Codex and GitHub Copilot CLI. If you installed the skills with `install.py`, or use another agent, connect the server once. The table with the commands for Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor, VS Code and claude.ai is in [`connect.md`](plugins/gamepix-tools/skills/gamepix-publish/references/connect.md). For example, OpenCode:
 
 ```sh
 opencode mcp add gamepix --url https://api-mcp.xsolla.com/mcp/gamepix

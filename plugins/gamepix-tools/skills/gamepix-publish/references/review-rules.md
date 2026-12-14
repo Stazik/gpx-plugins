@@ -25,7 +25,6 @@ Limits of the listing fields and images (lengths, sizes, formats, number of tags
 - The game resizes to fit the iframe. Test it at least in a 640x480 iframe.
 - A loading screen during the first load. The GamePix Unity plugin adds one automatically.
 - No quit (X) button in the main menu.
-- No "Rotate your device" prompt: the game is playable in both orientations, and the canvas is always centred.
 - No system pop-ups.
 - Unity: remove the default Unity WebGL frame.
 
@@ -59,6 +58,7 @@ Limits of the listing fields and images (lengths, sizes, formats, number of tags
 
 ## Recommended practices (not listed as review rules)
 
+- No "Rotate your device" prompt: the game is playable in both orientations, and the canvas is always centred. The page gives this as a best practice, not as a review rule. For a game with one orientation only, set `orientation` in the draft.
 - `<meta name="viewport" content="... user-scalable=no ...">`.
 - `touch-action: none` (and `-ms-touch-action: none`) on the body.
 - Screen size from `window.innerWidth` and `window.innerHeight`. Detect rotation with the `resize` event.
