@@ -2,7 +2,7 @@
 
 Server URL: `https://api-mcp.xsolla.com/mcp/gamepix` (Streamable HTTP). Sign-in is OAuth with the Xsolla account. The server keeps and refreshes the GamePix token. Do not put a token in any file.
 
-The plugin `gamepix-publish-tools` adds the server automatically in Claude Code and Codex. For other agents, run the command or add the config below. Then restart the agent and sign in when it asks.
+The plugin `gamepix-tools` adds the server automatically in Claude Code and Codex. For other agents, run the command or add the config below. Then restart the agent and sign in when it asks.
 
 | Agent | Connect | Sign in |
 | --- | --- | --- |
