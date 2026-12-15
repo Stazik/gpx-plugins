@@ -29,26 +29,26 @@ class InstallTest(unittest.TestCase):
         result = run([], self.game, self.home)
         self.assertEqual(result.returncode, 0, result.stderr)
         for folder in [".agents/skills", ".claude/skills"]:
-            self.assertTrue((self.game / folder / "gamepix-unity/SKILL.md").is_file(), folder)
+            self.assertTrue((self.game / folder / "gamepix-unity-build/SKILL.md").is_file(), folder)
         self.assertFalse((self.home / ".claude").exists())
 
     def test_installs_again_and_removes(self):
         self.assertEqual(run(["--agents", "agents"], self.game, self.home).returncode, 0)
         self.assertEqual(run(["--agents", "agents", "--copy"], self.game, self.home).returncode, 0)
-        self.assertFalse((self.game / ".agents/skills/gamepix-unity").is_symlink())
+        self.assertFalse((self.game / ".agents/skills/gamepix-unity-build").is_symlink())
         self.assertEqual(run(["--agents", "agents", "--remove"], self.game, self.home).returncode, 0)
-        self.assertFalse(os.path.lexists(self.game / ".agents/skills/gamepix-unity"))
+        self.assertFalse(os.path.lexists(self.game / ".agents/skills/gamepix-unity-build"))
 
     def test_project_option_selects_another_folder(self):
         result = run(["--project", str(self.game), "--agents", "opencode"], self.home, self.home)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue((self.game / ".opencode/skills/gamepix-unity/SKILL.md").is_file())
+        self.assertTrue((self.game / ".opencode/skills/gamepix-unity-build/SKILL.md").is_file())
 
     def test_global_installs_into_the_home_folder(self):
         result = run(["--global", "--agents", "claude,codex"], self.game, self.home)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue((self.home / ".claude/skills/gamepix-unity/SKILL.md").is_file())
-        self.assertTrue((self.home / ".codex/skills/gamepix-unity/SKILL.md").is_file())
+        self.assertTrue((self.home / ".claude/skills/gamepix-unity-build/SKILL.md").is_file())
+        self.assertTrue((self.home / ".codex/skills/gamepix-unity-build/SKILL.md").is_file())
         self.assertFalse((self.game / ".claude").exists())
 
     def test_refuses_to_install_into_this_repository(self):
