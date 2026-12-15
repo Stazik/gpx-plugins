@@ -6,10 +6,10 @@ GamePix plugin for AI coding agents. One plugin, `gamepix-tools`, contains a bui
 
 | Skill | Engine | What it does |
 | --- | --- | --- |
-| [`gamepix-unity`](plugins/gamepix-tools/skills/gamepix-unity/SKILL.md) | Unity, Tuanjie | Checks if the GamePix Unity plugin is in the project. Installs the plugin if it is missing and updates it if it is outdated. Builds the GamePix WebGL package (`.gpx`) in batch mode and checks the result. |
+| [`gamepix-unity-build`](plugins/gamepix-tools/skills/gamepix-unity-build/SKILL.md) | Unity, Tuanjie | Checks if the GamePix Unity plugin is in the project. Installs the plugin if it is missing and updates it if it is outdated. Builds the GamePix WebGL package (`.gpx`) in batch mode and checks the result. |
 | [`gamepix-publish`](plugins/gamepix-tools/skills/gamepix-publish/SKILL.md) | Any | Checks the game and the listing against the GamePix review rules. Creates the game on GamePix, uploads the icon, cover and build, and submits it for review. Uses the GamePix tools of the Xsolla MCP server. |
 
-Requirements for `gamepix-unity`:
+Requirements for `gamepix-unity-build`:
 
 - Python 3.8 or later. The helper script uses only the standard library.
 - The Unity Editor version of the project, with WebGL Build Support. The script finds editors in the default Unity Hub folder. For other locations, the agent asks for the path.
@@ -75,7 +75,7 @@ To update: run `git pull`. If you installed with `--copy` or on Windows, run the
 
 ### Agents without skill support
 
-Tell the agent: "Read `<repository>/plugins/gamepix-tools/skills/gamepix-unity/SKILL.md` and follow it." For publishing, use `skills/gamepix-publish/SKILL.md` in the same folder.
+Tell the agent: "Read `<repository>/plugins/gamepix-tools/skills/gamepix-unity-build/SKILL.md` and follow it." For publishing, use `skills/gamepix-publish/SKILL.md` in the same folder.
 
 ### Connect the GamePix MCP server
 
@@ -98,9 +98,9 @@ Ask the agent, for example:
 
 ## Add a game engine
 
-1. Add the skill folder `plugins/gamepix-tools/skills/gamepix-<engine>/` with a `SKILL.md`. Set `name` to the folder name. In `description`, name the engine and say "Not for other game engines".
+1. Add the skill folder `plugins/gamepix-tools/skills/gamepix-<engine>-build/` with a `SKILL.md`. Set `name` to the folder name. In `description`, name the engine and say "Not for other game engines".
 2. Put the engine rules in `references/` and the helper scripts in `scripts/` of the skill folder.
-3. At the end of the procedure, point to the `gamepix-publish` skill for publishing, as `gamepix-unity` does.
+3. At the end of the procedure, point to the `gamepix-publish` skill for publishing, as `gamepix-unity-build` does.
 4. Add the engine to the plugin `description` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `package.json` (OpenCode) and the three marketplace files: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` (Codex) and `.github/plugin/marketplace.json` (Copilot CLI).
 5. Add a row to the "Skills" table.
 

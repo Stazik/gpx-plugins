@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-SCRIPT = Path(__file__).resolve().parents[1] / "plugins/gamepix-tools/skills/gamepix-unity/scripts/gpx_unity.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "plugins/gamepix-tools/skills/gamepix-unity-build/scripts/gpx_unity.py"
 spec = importlib.util.spec_from_file_location("gpx_unity", SCRIPT)
 gpx_unity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gpx_unity)
