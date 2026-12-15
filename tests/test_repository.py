@@ -1,5 +1,7 @@
 import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -64,6 +66,34 @@ class RepositoryTest(unittest.TestCase):
                 self.assertTrue(0 < len(fields.get("description", "").strip()) <= 1024)
                 for link in re.findall(r"(?:`|<skill-dir>/)((?:references|scripts)/[^`\s]+)", path.read_text(encoding="utf-8")):
                     self.assertTrue((path.parent / link).exists(), link)
+
+    def test_opencode_plugin_adds_skills_and_server(self):
+        package = load(ROOT / "package.json")
+        plugin = load(ROOT / "plugins/gamepix-tools/.claude-plugin/plugin.json")
+        self.assertEqual(package["version"], plugin["version"])
+        self.assertEqual(package["description"], plugin["description"])
+        if not shutil.which("node"):
+            self.skipTest("node is not installed")
+        script = """
+const { default: plugin } = await import(process.argv[1]);
+const skills = [];
+const servers = new Map();
+await plugin.setup({
+  skill: { transform: async (callback) => callback({ add: (skill) => skills.push(skill) }) },
+  mcp: { transform: async (callback) => callback(servers) },
+});
+console.log(JSON.stringify({ skills, servers: Object.fromEntries(servers) }));
+"""
+        entry = (ROOT / package["exports"]).as_uri()
+        result = json.loads(subprocess.run(["node", "--input-type=module", "-e", script, entry],
+                                           check=True, capture_output=True, text=True).stdout)
+        folders = {path.parent.name for path in ROOT.glob("plugins/gamepix-tools/skills/*/SKILL.md")}
+        self.assertEqual({skill["id"] for skill in result["skills"]}, folders)
+        for skill in result["skills"]:
+            self.assertEqual(skill["name"], skill["id"])
+            self.assertTrue(skill["description"] and skill["content"].strip())
+        url = load(ROOT / "plugins/gamepix-tools/.mcp.json")["mcpServers"]["gamepix"]["url"]
+        self.assertEqual(result["servers"], {"gamepix": {"type": "remote", "url": url}})
 
     def test_readme_links_exist(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")

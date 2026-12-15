@@ -17,53 +17,46 @@ Requirements for `gamepix-unity`:
 Requirements for `gamepix-publish`:
 
 - A GamePix developer account. If you have none, the agent gives you the registration link during the first sign-in.
-- The Xsolla MCP server `https://api-mcp.xsolla.com/mcp/gamepix`. The plugin adds it in Claude Code, Codex and GitHub Copilot CLI. For other agents, see [Connect the GamePix MCP server](#connect-the-gamepix-mcp-server). You sign in with your Xsolla account. No token is stored in the project.
+- The Xsolla MCP server `https://api-mcp.xsolla.com/mcp/gamepix`. The plugin adds it in Claude Code, Codex, GitHub Copilot CLI and OpenCode. For other agents, see [Connect the GamePix MCP server](#connect-the-gamepix-mcp-server). You sign in with your Xsolla account. No token is stored in the project.
 
 ## Install
 
-### As a plugin
-
-The repository is a plugin marketplace with the name `gamepix`. Add the marketplace once, then install `gamepix-tools`. The format is `<plugin>@<marketplace>`.
+Install `gamepix-tools` as a plugin of your agent. One command installs the skills and connects the GamePix MCP server for all your projects. The repository is a plugin marketplace with the name `gamepix`. The plugin name is `<plugin>@<marketplace>`.
 
 | Agent | Install | Update | Remove |
 | --- | --- | --- | --- |
 | Claude Code | `claude plugin marketplace add Stazik/gpx-plugins`<br>`claude plugin install gamepix-tools@gamepix` | `claude plugin marketplace update gamepix` | `claude plugin uninstall gamepix-tools@gamepix` |
 | Codex | `codex plugin marketplace add Stazik/gpx-plugins`<br>`codex plugin add gamepix-tools@gamepix` | `codex plugin marketplace upgrade gamepix` | `codex plugin remove gamepix-tools@gamepix` |
 | GitHub Copilot CLI | `copilot plugin marketplace add Stazik/gpx-plugins`<br>`copilot plugin install gamepix-tools@gamepix` | | `copilot plugin uninstall gamepix-tools` |
+| OpenCode 2 | `opencode plugin add github:Stazik/gpx-plugins` | `opencode plugin update github:Stazik/gpx-plugins` | `opencode plugin remove github:Stazik/gpx-plugins` |
 
-The plugin was `gamepix-unity-tools` before version 2.0.0. If you have it, remove it and install `gamepix-tools`.
+Start a new session after the install. Then sign in to the GamePix MCP server when the agent asks. In OpenCode, run `opencode mcp auth gamepix`.
 
 In Claude Code, you can also type the same commands as `/plugin marketplace add ...` and `/plugin install ...` in the prompt.
 
 ### For one project only
 
-Claude Code can enable the plugin for one project. Run these commands in the project folder:
+Install the plugin for all projects (see above) when you can. Use these ways only to limit the plugin to one project:
 
-```sh
-claude plugin marketplace add Stazik/gpx-plugins --scope project
-claude plugin install gamepix-tools@gamepix --scope project
-```
+- Claude Code: run `claude plugin marketplace add Stazik/gpx-plugins --scope project` and `claude plugin install gamepix-tools@gamepix --scope project` in the project folder. The commands write `.claude/settings.json`. Commit this file: Claude Code then offers the plugin to each person who opens the project. Use `--scope local` instead to keep the setting only on your computer (`.claude/settings.local.json`, not committed).
+- OpenCode: add the plugin to `opencode.json` in the project: `{ "plugins": ["github:Stazik/gpx-plugins"] }`.
+- Codex has no project scope for plugins. Use `install.py` (see below).
 
-The commands write `.claude/settings.json` in the project. Commit this file: Claude Code then offers the plugin to each person who opens the project. In other projects, the plugin stays disabled. Use `--scope local` instead to keep the setting only on your computer (`.claude/settings.local.json`, not committed).
+### Other agents
 
-Codex has no project scope for plugins. For one project in Codex or other agents, run `install.py` in the project folder (see below).
-
-### As skills
-
-Use this way for OpenCode, Gemini CLI and other agents that read `SKILL.md` folders but have no plugin marketplace for this repository. Python 3.8 or later is necessary. On Windows, use `py` instead of `python3`.
+Use this way only for Gemini CLI and other agents that read `SKILL.md` folders but cannot install this plugin. Python 3.8 or later is necessary. On Windows, use `py` instead of `python3`.
 
 ```sh
 git clone https://github.com/Stazik/gpx-plugins.git ~/gpx-plugins
-
-cd <path-to-game>
-python3 ~/gpx-plugins/install.py              # only this project (the current folder)
-python3 ~/gpx-plugins/install.py --global     # all projects of the current user
+python3 ~/gpx-plugins/install.py --global                         # all projects of the current user
+cd <path-to-game> && python3 ~/gpx-plugins/install.py --agents gemini   # only this project
 ```
 
-Without `--global`, the installer installs into the current folder. To select another project folder, use `--project <path>`. The installer stops if the project folder is inside the `gpx-plugins` repository.
+Without `--global`, the installer installs into the current folder. To select another project folder, use `--project <path>`. The installer stops if the project folder is inside the `gpx-plugins` repository. The installer does not connect the MCP server: see [Connect the GamePix MCP server](#connect-the-gamepix-mcp-server).
 
 | Option | Meaning |
 | --- | --- |
+| `--global` | Install for all projects of the current user. |
 | `--project` | Project folder. Default: the current folder. |
 | `--agents` | Comma-separated targets. Default: `agents,claude`. |
 | `--skills` | Comma-separated skill names. Default: all skills. |
@@ -78,20 +71,7 @@ Without `--global`, the installer installs into the current folder. To select an
 | `opencode` | `~/.config/opencode/skills` | `.opencode/skills` | OpenCode |
 | `gemini` | `~/.gemini/skills` | `.gemini/skills` | Gemini CLI |
 
-To update: run `git pull`. If you installed with `--copy` or on Windows, run the installer again. Also run it again after an update to version 2.0.0: the skill folder moved from `plugins/gamepix-unity-tools` to `plugins/gamepix-tools`, and the old links no longer work.
-
-### OpenCode
-
-OpenCode plugins are npm packages and install only for the user, so this repository has no OpenCode plugin. OpenCode reads skills from folders. These ways work for one project (checked with OpenCode 2.4.3):
-
-- Run `python3 ~/gpx-plugins/install.py` in the project folder. OpenCode reads `.agents/skills`, `.claude/skills` and `.opencode/skills` in the project. It shows a skill that is in more than one of these folders only once.
-- Or add the skill folder of the clone to `opencode.json` in the project:
-
-  ```json
-  { "skills": { "paths": ["<path-to-gpx-plugins>/plugins/gamepix-tools/skills"] } }
-  ```
-
-For all projects, run `python3 ~/gpx-plugins/install.py --global`. OpenCode reads `~/.claude/skills` and `~/.config/opencode/skills`.
+To update: run `git pull`. If you installed with `--copy` or on Windows, run the installer again.
 
 ### Agents without skill support
 
@@ -99,11 +79,10 @@ Tell the agent: "Read `<repository>/plugins/gamepix-tools/skills/gamepix-unity/S
 
 ### Connect the GamePix MCP server
 
-`gamepix-publish` needs the MCP server. The plugin adds it in Claude Code, Codex and GitHub Copilot CLI. If you installed the skills with `install.py`, or use another agent, connect the server once. The table with the commands for Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor, VS Code and claude.ai is in [`connect.md`](plugins/gamepix-tools/skills/gamepix-publish/references/connect.md). For example, OpenCode:
+`gamepix-publish` needs the MCP server. The plugin adds it in Claude Code, Codex, GitHub Copilot CLI and OpenCode. If you installed the skills with `install.py`, or use another agent, connect the server once. The table with the commands for Claude Code, Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Cursor, VS Code and claude.ai is in [`connect.md`](plugins/gamepix-tools/skills/gamepix-publish/references/connect.md). For example, Gemini CLI:
 
 ```sh
-opencode mcp add gamepix --url https://api-mcp.xsolla.com/mcp/gamepix
-opencode mcp auth gamepix
+gemini mcp add --transport http gamepix https://api-mcp.xsolla.com/mcp/gamepix
 ```
 
 ## Usage
@@ -122,12 +101,12 @@ Ask the agent, for example:
 1. Add the skill folder `plugins/gamepix-tools/skills/gamepix-<engine>/` with a `SKILL.md`. Set `name` to the folder name. In `description`, name the engine and say "Not for other game engines".
 2. Put the engine rules in `references/` and the helper scripts in `scripts/` of the skill folder.
 3. At the end of the procedure, point to the `gamepix-publish` skill for publishing, as `gamepix-unity` does.
-4. Add the engine to the plugin `description` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and the three marketplace files: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` (Codex) and `.github/plugin/marketplace.json` (Copilot CLI).
+4. Add the engine to the plugin `description` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `package.json` (OpenCode) and the three marketplace files: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` (Codex) and `.github/plugin/marketplace.json` (Copilot CLI).
 5. Add a row to the "Skills" table.
 
 The installer `install.py` finds new skills automatically.
 
-When you change the plugin, increase `version` in both `plugin.json` files. Agents use the version to detect an update.
+When you change the plugin, increase `version` in both `plugin.json` files and in `package.json`. Agents use the version to detect an update.
 
 ## Tests
 
