@@ -1,15 +1,15 @@
 {
   "name": "gamepix",
-  "description": "GamePix plugins for AI coding agents, one plugin for each game engine",
+  "description": "GamePix plugin for AI coding agents: build and publish games on GamePix",
   "owner": {
     "name": "GamePix",
     "url": "https://github.com/Stazik/gpx-plugins"
   },
   "plugins": [
     {
-      "name": "gamepix-unity-tools",
-      "description": "GamePix tools for Unity and Tuanjie projects: install or update the GamePix Unity plugin, build the GamePix WebGL package (.gpx) and check the result.",
-      "source": "./plugins/gamepix-unity-tools",
+      "name": "gamepix-tools",
+      "description": "GamePix tools for AI coding agents: build a Unity or Tuanjie game for GamePix (install or update the GamePix Unity plugin, build the .gpx package) and publish any browser game on GamePix through the Xsolla MCP server.",
+      "source": "./plugins/gamepix-tools",
       "category": "development"
     }
   ]

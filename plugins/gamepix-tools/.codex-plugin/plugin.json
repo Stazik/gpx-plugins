@@ -1,0 +1,28 @@
+{
+  "name": "gamepix-tools",
+  "version": "2.0.0",
+  "description": "GamePix tools for AI coding agents: build a Unity or Tuanjie game for GamePix (install or update the GamePix Unity plugin, build the .gpx package) and publish any browser game on GamePix through the Xsolla MCP server.",
+  "author": {
+    "name": "GamePix",
+    "url": "https://github.com/Stazik/gpx-plugins"
+  },
+  "homepage": "https://github.com/Stazik/gpx-plugins",
+  "repository": "https://github.com/Stazik/gpx-plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GamePix Tools",
+    "shortDescription": "Build and publish games on GamePix",
+    "developerName": "GamePix",
+    "category": "Development",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Build this Unity project for GamePix.",
+      "Publish this game on GamePix.",
+      "Check this game against the GamePix review rules."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

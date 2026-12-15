@@ -21,6 +21,13 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(copilot, expected)
         self.assertEqual(codex, expected)
 
+    def test_marketplace_descriptions_match_the_plugins(self):
+        for path in [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"]:
+            for entry in load(ROOT / path)["plugins"]:
+                with self.subTest(marketplace=path, plugin=entry["name"]):
+                    plugin = load(ROOT / entry["source"] / ".claude-plugin/plugin.json")
+                    self.assertEqual(entry["description"], plugin["description"])
+
     def test_marketplaces_have_the_same_name(self):
         names = {load(ROOT / path)["name"] for path in
                  [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json", ".agents/plugins/marketplace.json"]}
@@ -36,6 +43,11 @@ class RepositoryTest(unittest.TestCase):
                 self.assertRegex(claude["version"], r"^\d+\.\d+\.\d+$")
                 self.assertEqual(claude["version"], codex["version"])
                 self.assertEqual(claude["description"], codex["description"])
+                for field in ["skills", "mcpServers"]:
+                    if field in codex:
+                        self.assertTrue((plugin / codex[field]).exists(), codex[field])
+                if (plugin / ".mcp.json").exists():
+                    self.assertTrue(load(plugin / ".mcp.json")["mcpServers"])
 
     def test_every_skill_has_a_valid_skill_file(self):
         skills = list(ROOT.glob("plugins/*/skills/*/SKILL.md"))
@@ -50,8 +62,19 @@ class RepositoryTest(unittest.TestCase):
                 self.assertEqual(fields.get("name", "").strip(), path.parent.name)
                 self.assertRegex(path.parent.name, r"^[a-z0-9]+(-[a-z0-9]+)*$")
                 self.assertTrue(0 < len(fields.get("description", "").strip()) <= 1024)
-                for link in re.findall(r"`((?:references|scripts)/[^`\s]+)`", path.read_text(encoding="utf-8")):
+                for link in re.findall(r"(?:`|<skill-dir>/)((?:references|scripts)/[^`\s]+)", path.read_text(encoding="utf-8")):
                     self.assertTrue((path.parent / link).exists(), link)
+
+    def test_readme_links_exist(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        anchors = {re.sub(r"[^a-z0-9 -]", "", heading.lower()).replace(" ", "-")
+                   for heading in re.findall(r"^#+ (.+)$", text, re.MULTILINE)}
+        for link in re.findall(r"\]\(([^)]+)\)", text):
+            with self.subTest(link=link):
+                if link.startswith("#"):
+                    self.assertIn(link[1:], anchors)
+                elif not link.startswith("https://"):
+                    self.assertTrue((ROOT / link).exists())
 
 
 if __name__ == "__main__":

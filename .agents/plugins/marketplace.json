@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "gamepix-unity-tools",
+      "name": "gamepix-tools",
       "source": {
         "source": "local",
-        "path": "./plugins/gamepix-unity-tools"
+        "path": "./plugins/gamepix-tools"
       },
       "policy": {
         "installation": "AVAILABLE",
